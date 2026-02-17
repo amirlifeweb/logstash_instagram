@@ -1,0 +1,80 @@
+input {
+	rabbitmq {
+		queue => "QUEUE_NAME"
+		host => "${RABBIT_HOST}"
+		user => "${RABBIT_USER}"
+		password => "${RABBIT_PASSWORD}"
+		durable => true
+		passive => true
+		# arguments => { "x-queue-type" => "classic" }
+		# threads => 5
+	}
+
+	kafka {
+		topics => ["KAFKA_TOPIC"]
+		client_id => "KAFKA_TOPIC"
+		bootstrap_servers => "${KAFKA_CLUSTER1_URI}"
+		# jaas_path => "/extra/kafka-client-jaas.conf"
+		sasl_jaas_config => "org.apache.kafka.common.security.plain.PlainLoginModule required username='${KAFKA_USER}' password='${KAFKA_PASSWORD}';"
+		auto_offset_reset => "earliest"
+		security_protocol => "SASL_PLAINTEXT"
+		sasl_mechanism => "PLAIN"
+		codec => json
+	}
+
+	elasticsearch {
+		index => "INDEX_NAME"
+		query => 'QUERY'
+		hosts => ["coordinate-node-5:9200", "coordinate-node-4:9200", "coordinate-node-3:9200", "coordinate-node-2:9200"]
+		user => "${ELASTIC_USER}"
+		password => "${ELASTIC_PASSWORD}"
+		#docinfo => true
+		#slices => 5
+	}
+
+	mongodb {
+		uri => 'mongodb://USER:PASSWORD@IP/DATABASE?authSource=admin'
+		collection => 'COLLECTION'
+		placeholder_db_dir => '/extra/metadata/'
+		placeholder_db_name => 'logstash_sqlite.db'
+		parse_method => 'simple'
+		batch_size => 1000
+	}
+
+	jdbc {
+		statement => "SELECT * FROM TABLE_NAME WHERE :sql_last_value < id AND ORDER BY id ASC LIMIT 9876"
+		#statement => "SELECT * FROM TABLE_NAME WHERE :sql_last_value < id AND 0 < id AND id <= 25000000 ORDER BY id ASC LIMIT 9876"
+		use_column_value => true
+		tracking_column => "id"
+		last_run_metadata_path => "/extra/metadata/.logstash_jdbc_last_run"
+
+		# schedule => "* * * * *"
+
+		jdbc_driver_class => "com.mysql.jdbc.Driver"
+		jdbc_connection_string => "jdbc:mysql://${MYSQL_IP}:${MYSQL_PORT}/${MYSQL_DATABASE}?zeroDateTimeBehavior=convertToNull"
+		jdbc_user => "${MYSQL_USER}"
+		jdbc_password => "${MYSQL_PASSWORD}"
+	}
+
+	file {
+		path => "/extra/sample.json"
+		sincedb_path => "/dev/null"
+		start_position => "beginning"
+		codec => "json"
+	}
+
+	beats {
+		port => 5044
+	}
+}
+
+
+## CSV (convert by filter)
+input {
+	# Input form csv file
+	file {
+		path => "/usr/share/logstash/data/test.csv"
+		start_position => "beginning"
+		sincedb_path => "/dev/null"
+	}
+}

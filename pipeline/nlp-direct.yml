@@ -1,0 +1,91 @@
+# This file is where you define your pipelines. You can define multiple.
+# For more information on multiple pipelines, see the documentation:
+#   https://www.elastic.co/guide/en/logstash/current/multiple-pipelines.html
+
+########## copy-detection ##########
+
+- pipeline.id: news-copy-detection-direct-nlp
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-copy-detection-news.conf"
+
+
+########## emotion ##########
+
+- pipeline.id: emotion-direct-nlp
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-emotion.conf"
+
+
+########## influence ##########
+
+- pipeline.id: influence-direct-nlp
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-influence.conf"
+
+
+########## lang-detection ##########
+
+- pipeline.id: lang-detection-direct-nlp
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-lang-detection.conf"
+
+########## ner-topics ##########
+
+- pipeline.id: ner-topics-direct-nlp
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-ner-topics.conf"
+  pipeline.workers: 2
+
+########## nlp ##########
+
+## instagram-post-fa
+- pipeline.id: instagram-post-fa-nlp-direct
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-nlp-instagram-fa.conf"
+
+## telegram-channel-fa
+- pipeline.id: telegram-channel-fa-nlp-direct
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-nlp-telegram-channel-fa.conf"
+
+## telegram-group-fa
+- pipeline.id: telegram-group-fa-nlp-direct
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-nlp-telegram-group-fa.conf"
+
+
+########## redundancy ##########
+
+- pipeline.id: redundancy-direct-nlp
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-redundancy.conf"
+
+
+########## sentiment ##########
+
+- pipeline.id: sentiment-direct-nlp
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-sentiment.conf"
+
+
+########## summarization ##########
+
+- pipeline.id: summarization-direct-nlp
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-summarization.conf"
+
+
+########## user-cluster ##########
+
+- pipeline.id: user-cluster-direct-nlp
+  path.config: "/usr/share/logstash/pipeline/nlp/direct-user-cluster.conf"
+
+
+########## ocr ##########
+
+# - pipeline.id: ocr-direct-nlp
+#   path.config: "/usr/share/logstash/pipeline/nlp/direct-ocr.conf"
+
+
+########## keyword ##########
+
+# - pipeline.id: keyword-direct-nlp
+#   path.config: "/usr/share/logstash/pipeline/nlp/direct-keyword.conf"
+
+
+########## face ##########
+
+# - pipeline.id: face-vector-direct
+#   path.config: "/usr/share/logstash/pipeline/nlp/direct-face-vector.conf"
+
+- pipeline.id: elastic-query-direct-statistics
+  path.config: "/usr/share/logstash/pipeline/statistics/direct-elastic-qeury.conf"

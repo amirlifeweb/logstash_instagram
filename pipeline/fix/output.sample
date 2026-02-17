@@ -1,0 +1,62 @@
+output {
+	stdout { codec => rubydebug }
+
+	stdout { codec => rubydebug { metadata => true} }
+
+	elasticsearch {
+		index => "INDEX_NAME"
+		document_id => "%{pk}"
+		hosts => ["coordinate-node-5:9200", "coordinate-node-4:9200", "coordinate-node-3:9200", "coordinate-node-2:9200"]
+		user => "${ELASTIC_USER}"
+		password => "${ELASTIC_PASSWORD}"
+		action => "update"
+		doc_as_upsert => true
+		#action => "create"
+	}
+
+	kafka {
+		topic_id => "TOPIC_NAME"
+		bootstrap_servers => "${KAFKA_CLUSTER1_URI}"
+		# jaas_path => "/extra/client-jaas.conf"
+		sasl_jaas_config => "org.apache.kafka.common.security.plain.PlainLoginModule required username='${KAFKA_USER}' password='${KAFKA_PASSWORD}';"
+		security_protocol => "SASL_PLAINTEXT"
+		sasl_mechanism => "PLAIN"
+		codec => json
+		acks => "all"
+	}
+
+	rabbitmq {
+		exchange => "EXCHANGE_NAME"
+		host => "${RABBIT_HOST}"
+		user => "${RABBIT_USER}"
+		password => "${RABBIT_PASSWORD}"
+		exchange_type => "direct"
+	}
+
+	mongodb {
+		database => "DATABASE_NAME"
+		collection => "COLLECTION_NAME"
+		uri => "${MONGO_INSTAGRAM_URI}"
+		bulk => true
+		codec => "json"
+		isodate => true
+	}
+
+	file {
+		path => "/extra/metadata/result.json"
+	}
+
+	#Python Code For Generating Base64 user/password Phrase
+	# import base64
+	# userpass = 'USERNAME' + ':' + 'PASSWORD'
+	# encoded_u = base64.b64encode(userpass.encode()).decode()
+	
+	clickhouse {
+		table => "DATABASE_NAME.table_NAME"
+        http_hosts => [ "${CLICKHOUSE_URI}" ]
+ 		headers => [ "Authorization", "${CLICKHOUSE_AUTHORIZATION}" ]
+        request_tolerance => 1
+        #flush_size => 1000
+        #pool_max => 1000
+    }
+}

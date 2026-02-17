@@ -1,0 +1,73 @@
+## post-fa-ai-modules
+- pipeline.id: instagram-posts-ai-modules
+  path.config: "/usr/share/logstash/pipeline/instagram/posts-ai-modules.conf"
+  pipeline.workers: 2
+
+## comment
+- pipeline.id: instagram-comment
+  path.config: "/usr/share/logstash/pipeline/instagram/comment.conf"
+  pipeline.ordered: false
+
+## comment-ai-modules
+- pipeline.id: instagram-comment-ai-modules
+  path.config: "/usr/share/logstash/pipeline/instagram/comments-ai-modules.conf"
+  pipeline.ordered: false
+
+## post-fa
+- pipeline.id: instagram-post-fa
+  path.config: "/usr/share/logstash/pipeline/instagram/post-fa.conf"
+  pipeline.ordered: false
+  pipeline.workers: 10
+
+## profile
+- pipeline.id: instagram-profile
+  path.config: "/usr/share/logstash/pipeline/instagram/profile.conf"
+  pipeline.ordered: false
+
+## following
+- pipeline.id: instagram-following
+  path.config: "/usr/share/logstash/pipeline/instagram/following.conf"
+  pipeline.ordered: false
+
+## like
+- pipeline.id: instagram-like
+  path.config: "/usr/share/logstash/pipeline/instagram/like.conf"
+  pipeline.ordered: false
+
+## post-ar
+- pipeline.id: instagram-post-ar
+  path.config: "/usr/share/logstash/pipeline/instagram/post-ar.conf"
+  pipeline.ordered: false
+
+## post-en
+- pipeline.id: instagram-post-en
+  path.config: "/usr/share/logstash/pipeline/instagram/post-en.conf"
+  pipeline.ordered: false
+  # pipeline.workers: 5
+
+## post-he
+- pipeline.id: instagram-post-he
+  path.config: "/usr/share/logstash/pipeline/instagram/post-he.conf"
+  pipeline.ordered: false
+
+## post-historical
+#- pipeline.id: instagram-post-historical
+#  path.config: "/usr/share/logstash/pipeline/instagram/post-historical.conf"
+#  pipeline.workers: 5
+
+## profile-historical
+- pipeline.id: instagram-profile-historical
+  path.config: "/usr/share/logstash/pipeline/instagram/profile-historical.conf"
+  pipeline.ordered: false
+
+
+## story
+- pipeline.id: instagram-story
+  path.config: "/usr/share/logstash/pipeline/instagram/story.conf"
+  pipeline.ordered: false
+
+## temp-post
+- pipeline.id: instagram-temp-post
+  path.config: "/usr/share/logstash/pipeline/instagram/temp-post.conf"
+  pipeline.ordered: false
+  # pipeline.workers: 5

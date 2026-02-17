@@ -1,0 +1,42 @@
+# This file is where you define your pipelines. You can define multiple.
+# For more information on multiple pipelines, see the documentation:
+#   https://www.elastic.co/guide/en/logstash/current/multiple-pipelines.html
+
+########## Telegram ##########
+
+## peer_info
+- pipeline.id: telegram-peer-info
+  path.config: "/usr/share/logstash/pipeline/telegram/peer-info.conf"
+  pipeline.ordered: false
+
+## peer_users
+- pipeline.id: telegram-peer-users
+  path.config: "/usr/share/logstash/pipeline/telegram/peer-users.conf"
+  pipeline.ordered: false
+
+## channel_post
+- pipeline.id: telegram-channel-post
+  path.config: "/usr/share/logstash/pipeline/telegram/channel-post.conf"
+  pipeline.ordered: false
+  pipeline.workers: 10
+
+## group_post
+- pipeline.id: telegram-group-post
+  path.config: "/usr/share/logstash/pipeline/telegram/group-post.conf"
+  pipeline.ordered: false
+  pipeline.workers: 20
+
+## peer_info_raw
+- pipeline.id: telegram-peer-raw
+  path.config: "/usr/share/logstash/pipeline/telegram/peer-raw.conf"
+  pipeline.ordered: false
+
+## profile_info
+- pipeline.id: telegram-profile-info
+  path.config: "/usr/share/logstash/pipeline/telegram/profile.conf"
+  pipeline.ordered: false
+
+## profile_info_raw
+- pipeline.id: telegram-profile-info_raw
+  path.config: "/usr/share/logstash/pipeline/telegram/profile-raw.conf"
+  pipeline.ordered: false

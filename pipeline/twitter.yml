@@ -1,0 +1,59 @@
+# This file is where you define your pipelines. You can define multiple.
+# For more information on multiple pipelines, see the documentation:
+#   https://www.elastic.co/guide/en/logstash/current/multiple-pipelines.html
+
+## post-fa
+- pipeline.id: twitter-tweet-fa
+  path.config: "/usr/share/logstash/pipeline/twitter/tweets-fa.conf"
+  pipeline.ordered: false
+  pipeline.workers: 5
+
+
+## post-he
+- pipeline.id: twitter-tweet-he
+  path.config: "/usr/share/logstash/pipeline/twitter/tweets-he.conf"
+  pipeline.ordered: false
+
+
+## post-ar
+- pipeline.id: twitter-tweet-ar
+  path.config: "/usr/share/logstash/pipeline/twitter/tweets-ar.conf"
+  pipeline.ordered: false
+  # pipeline.workers: 3
+
+
+## post-en
+- pipeline.id: twitter-tweet-en
+  path.config: "/usr/share/logstash/pipeline/twitter/tweets-en.conf"
+  pipeline.ordered: false
+  # pipeline.workers: 3
+
+
+## profile-fa
+- pipeline.id: twitter-profile-fa
+  path.config: "/usr/share/logstash/pipeline/twitter/profile-fa.conf"
+  pipeline.ordered: false
+  # pipeline.workers: 5
+
+## profile-historical
+- pipeline.id: twitter-profile-fa-historical
+  path.config: "/usr/share/logstash/pipeline/twitter/profile-fa-historical.conf"
+  pipeline.ordered: false
+
+
+## followings
+- pipeline.id: twitter-followings
+  path.config: "/usr/share/logstash/pipeline/twitter/followings.conf"
+  pipeline.ordered: false
+
+
+
+## post-fa-emotion-direct
+- pipeline.id: twitter-tweet-ai-modules
+  path.config: "/usr/share/logstash/pipeline/twitter/tweet-ai-modules.conf"
+  pipeline.ordered: false
+  pipeline.workers: 3
+
+
+
+

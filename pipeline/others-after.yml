@@ -1,0 +1,526 @@
+# This file is where you define your pipelines. You can define multiple.
+# For more information on multiple pipelines, see the documentation:
+#   https://www.elastic.co/guide/en/logstash/current/multiple-pipelines.html
+
+
+########## Logs ##########
+
+## tahlilgar
+- pipeline.id: Logs-tahlilgar-direct
+  path.config: "/usr/share/logstash/pipeline/logs/direct-tahlilgar.conf"
+
+## brandmi
+- pipeline.id: Logs-brandmi-direct
+  path.config: "/usr/share/logstash/pipeline/logs/direct-brandmi.conf"
+
+
+########## Rahavard365 ##########
+
+## twit-raw
+- pipeline.id: rahavard365-twit-raw-direct
+  path.config: "/usr/share/logstash/pipeline/rahavard365/direct-twit-raw.conf"
+
+## twit
+- pipeline.id: rahavard365-twit-direct
+  path.config: "/usr/share/logstash/pipeline/rahavard365/direct-twit.conf"
+
+## user-raw
+- pipeline.id: rahavard365-user-raw-direct
+  path.config: "/usr/share/logstash/pipeline/rahavard365/direct-user-raw.conf"
+
+## user
+- pipeline.id: rahavard365-user-direct
+  path.config: "/usr/share/logstash/pipeline/rahavard365/direct-user.conf"
+
+
+########## Codal ##########
+
+## ads-raw
+- pipeline.id: codal-ads-raw-direct
+  path.config: "/usr/share/logstash/pipeline/codal/direct-ads-raw.conf"
+
+## ads
+- pipeline.id: codal-ads-direct
+  path.config: "/usr/share/logstash/pipeline/codal/direct-ads.conf"
+
+
+########## Tsetmc ##########
+
+## symbol-daily-info
+- pipeline.id: tsetmc-symbol-daily-info-direct
+  path.config: "/usr/share/logstash/pipeline/tsetmc/direct-symbol-daily-info.conf"
+
+## symbol-group-manager
+- pipeline.id: tsetmc-symbol-group-manager-direct
+  path.config: "/usr/share/logstash/pipeline/tsetmc/direct-symbol-group-manager.conf"
+
+## symbol
+- pipeline.id: tsetmc-symbol-direct
+  path.config: "/usr/share/logstash/pipeline/tsetmc/direct-symbol.conf"
+
+
+########## Digikala ##########
+
+## comment-raw
+- pipeline.id: digikala-comment-raw-direct
+  path.config: "/usr/share/logstash/pipeline/digikala/comment-raw.conf"
+
+## comment
+- pipeline.id: digikala-comment-direct
+  path.config: "/usr/share/logstash/pipeline/digikala/comment.conf"
+
+## product-historical
+- pipeline.id: digikala-product-historical-direct
+  path.config: "/usr/share/logstash/pipeline/digikala/product-historical.conf"
+
+## product-raw
+- pipeline.id: digikala-product-raw-direct
+  path.config: "/usr/share/logstash/pipeline/digikala/product-raw.conf"
+
+## product
+- pipeline.id: digikala-product-direct
+  path.config: "/usr/share/logstash/pipeline/digikala/product.conf"
+
+
+########## Bazar ##########
+
+## app-historical
+- pipeline.id: bazar-app-historical-direct
+  path.config: "/usr/share/logstash/pipeline/bazar/direct-app-historical.conf"
+
+## app-ranking
+- pipeline.id: bazar-app-ranking-direct
+  path.config: "/usr/share/logstash/pipeline/bazar/direct-app-ranking.conf"
+
+## app-raw
+- pipeline.id: bazar-app-raw-direct
+  path.config: "/usr/share/logstash/pipeline/bazar/direct-app-raw.conf"
+
+## app
+- pipeline.id: bazar-app-direct
+  path.config: "/usr/share/logstash/pipeline/bazar/direct-app.conf"
+
+## review-raw
+- pipeline.id: bazar-review-raw-direct
+  path.config: "/usr/share/logstash/pipeline/bazar/direct-review-raw.conf"
+
+## review
+- pipeline.id: bazar-review-direct
+  path.config: "/usr/share/logstash/pipeline/bazar/direct-review.conf"
+
+
+########## TV ##########
+
+## program-info-raw
+- pipeline.id: program-info-raw-direct
+  path.config: "/usr/share/logstash/pipeline/tv/direct-program-info-raw.conf"
+
+## program-info
+- pipeline.id: program-info-direct
+  path.config: "/usr/share/logstash/pipeline/tv/direct-program-info.conf"
+
+## program-schedule-raw
+- pipeline.id: program-schedule-raw-direct
+  path.config: "/usr/share/logstash/pipeline/tv/direct-program-schedule-raw.conf"
+
+## program-schedule
+- pipeline.id: program-schedule-direct
+  path.config: "/usr/share/logstash/pipeline/tv/direct-program-schedule.conf"
+
+## program-text
+- pipeline.id: program-text-direct
+  path.config: "/usr/share/logstash/pipeline/tv/direct-program-text.conf"
+
+
+########## Sheypoor ##########
+
+# post
+- pipeline.id: sheypoor-post-direct
+  path.config: "/usr/share/logstash/pipeline/sheypoor/direct-post.conf"
+
+
+########## Divar ##########
+
+## ads-raw
+- pipeline.id: divar-ads-raw-direct
+  path.config: "/usr/share/logstash/pipeline/divar/direct-ads-raw.conf"
+
+## ads
+- pipeline.id: divar-ads-direct
+  path.config: "/usr/share/logstash/pipeline/divar/direct-ads.conf"
+
+########## Sahamyab ##########
+
+## profile-raw
+- pipeline.id: sahamyab-profile-raw-direct
+  path.config: "/usr/share/logstash/pipeline/sahamyab/direct-profile-raw.conf"
+
+## profile
+- pipeline.id: sahamyab-profile-direct
+  path.config: "/usr/share/logstash/pipeline/sahamyab/direct-profile.conf"
+
+## twit-raw
+- pipeline.id: sahamyab-twit-raw-direct
+  path.config: "/usr/share/logstash/pipeline/sahamyab/direct-twit-raw.conf"
+
+## twit
+- pipeline.id: sahamyab-twit-direct
+  path.config: "/usr/share/logstash/pipeline/sahamyab/direct-twit.conf"
+
+
+########## Sentiment ##########
+
+## instagram-comment
+- pipeline.id: instagram-comment-direct
+  path.config: "/usr/share/logstash/pipeline/sentiment/direct-instagram-comment.conf"
+
+## instagram-post
+- pipeline.id: instagram-post-direct
+  path.config: "/usr/share/logstash/pipeline/sentiment/direct-instagram-post.conf"
+
+## news-post
+- pipeline.id: news-post-direct
+  path.config: "/usr/share/logstash/pipeline/sentiment/direct-news-post.conf"
+
+## telegram-channel-post
+- pipeline.id: telegram-channel-post-direct
+  path.config: "/usr/share/logstash/pipeline/sentiment/direct-telegram-channel-post.conf"
+
+## telegram-group-post
+- pipeline.id: telegram-group-post-direct
+  path.config: "/usr/share/logstash/pipeline/sentiment/direct-telegram-group-post.conf"
+
+## twitter-post
+- pipeline.id: twitter-post-direct
+  path.config: "/usr/share/logstash/pipeline/sentiment/direct-twitter-post.conf"
+
+
+########## CVE ##########
+
+## cve
+- pipeline.id: cve-direct
+  path.config: "/usr/share/logstash/pipeline/cve/direct-cve.conf"
+
+
+########## Googleplay ##########
+
+## googleplay-ranking-historical
+- pipeline.id: googleplay-ranking-historical-direct
+  path.config: "/usr/share/logstash/pipeline/googleplay/direct-ranking-historical.conf"
+
+## googleplay-ranking
+- pipeline.id: googleplay-ranking-direct
+  path.config: "/usr/share/logstash/pipeline/googleplay/direct-ranking.conf"
+
+## googleplay-application-raw
+- pipeline.id: googleplay-application-raw-direct
+  path.config: "/usr/share/logstash/pipeline/googleplay/0ld/direct-application-raw.conf"
+
+## googleplay-application
+- pipeline.id: googleplay-application-direct
+  path.config: "/usr/share/logstash/pipeline/googleplay/0ld/direct-application.conf"
+
+## googleplay-review-raw
+- pipeline.id: googleplay-review-raw-direct
+  path.config: "/usr/share/logstash/pipeline/googleplay/0ld/direct-review-raw.conf"
+
+## googleplay-review
+- pipeline.id: googleplay-review-direct
+  path.config: "/usr/share/logstash/pipeline/googleplay/0ld/direct-review.conf"
+
+
+########## Aparat ##########
+
+## channel-raw
+- pipeline.id: channel-raw-direct
+  path.config: "/usr/share/logstash/pipeline/aparat/direct-channel-raw.conf"
+
+## channel
+- pipeline.id: channel-direct
+  path.config: "/usr/share/logstash/pipeline/aparat/direct-channel.conf"
+
+## comment-raw
+- pipeline.id: comment-raw-direct
+  path.config: "/usr/share/logstash/pipeline/aparat/direct-comment-raw.conf"
+
+## comment
+- pipeline.id: comment-direct
+  path.config: "/usr/share/logstash/pipeline/aparat/direct-comment.conf"
+
+## post-raw
+- pipeline.id: post-raw-direct
+  path.config: "/usr/share/logstash/pipeline/aparat/direct-post-raw.conf"
+
+## post
+- pipeline.id: post-direct
+  path.config: "/usr/share/logstash/pipeline/aparat/direct-post.conf"
+
+
+########## Youtube ##########
+
+## channels
+- pipeline.id: youtube-channels-direct
+  path.config: "/usr/share/logstash/pipeline/youtube/direct-channels.conf"
+
+## channels
+- pipeline.id: youtube-comments-direct
+  path.config: "/usr/share/logstash/pipeline/youtube/direct-comments.conf"
+
+## videos
+- pipeline.id: youtube-videos-direct
+  path.config: "/usr/share/logstash/pipeline/youtube/direct-videos.conf"
+
+
+########## Rrk ##########
+
+# ## ads
+# - pipeline.id: rrk-ads-direct
+#   path.config: "/usr/share/logstash/pipeline/rrk/direct-ads.conf"
+
+# ## ads-info
+# - pipeline.id: rrk-ads-info-direct
+#   path.config: "/usr/share/logstash/pipeline/rrk/direct-ads-info.conf"
+
+
+########## Tamasha ##########
+
+# ## channel
+# - pipeline.id: tamasha-channel-after
+#   path.config: "/usr/share/logstash/pipeline/tamasha/direct-channel.conf"
+
+# ## comment
+# - pipeline.id: tamasha-comment-after
+#   path.config: "/usr/share/logstash/pipeline/tamasha/direct-comment.conf"
+
+# ## post
+# - pipeline.id: tamasha-post-after
+#   path.config: "/usr/share/logstash/pipeline/tamasha/direct-post.conf"
+
+########## Newspaper ##########
+
+# ## jaaar
+# - pipeline.id: newspaper-jaaar-after
+#   path.config: "/usr/share/logstash/pipeline/newspaper/after-newspaper-jaaar.conf"
+
+ ## pdf
+
+- pipeline.id: direct-newspaper-pdf
+  path.config: "/usr/share/logstash/pipeline/newspaper/direct-newspaper-pdf.conf"
+
+
+# ## news
+# - pipeline.id: newspaper-new-after
+#   path.config: "/usr/share/logstash/pipeline/newspaper/after-newspaper-new.conf"
+
+# ## journal
+# - pipeline.id: newspaper-journal-after
+#   path.config: "/usr/share/logstash/pipeline/newspaper/after-newspaper-journal.conf"
+
+
+########## dideo ##########
+
+# ## channel
+# - pipeline.id: dideo-channel-direct
+#   path.config: "/usr/share/logstash/pipeline/dideo/direct-channel.conf"
+
+# ## video
+# - pipeline.id: dideo-video-direct
+#   path.config: "/usr/share/logstash/pipeline/dideo/direct-video.conf"
+
+
+########## Namasha ##########
+
+# ## channel-about
+# - pipeline.id: namasha-channel-about-after
+#   path.config: "/usr/share/logstash/pipeline/namasha/direct-channel-about.conf"
+
+# ## comment
+# - pipeline.id: namasha-comment-after
+#   path.config: "/usr/share/logstash/pipeline/namasha/direct-comment.conf"
+
+# ## follower
+# - pipeline.id: namasha-follower-after
+#   path.config: "/usr/share/logstash/pipeline/namasha/direct-follower.conf"
+
+# ## like
+# - pipeline.id: namasha-like-after
+#   path.config: "/usr/share/logstash/pipeline/namasha/direct-like.conf"
+
+# ## post
+# - pipeline.id: namasha-post-after
+#   path.config: "/usr/share/logstash/pipeline/namasha/direct-post.conf"
+
+
+########## Dalfak ##########
+
+# ## channel-raw
+# - pipeline.id: dalfak-channel-raw-direct
+#   path.config: "/usr/share/logstash/pipeline/dalfak/direct-channel-raw.conf"
+
+# ## video-raw
+# - pipeline.id: dalfak-video-raw-direct
+#   path.config: "/usr/share/logstash/pipeline/dalfak/direct-video-raw.conf"
+
+
+########## likee ##########
+
+# ## comment
+# - pipeline.id: likee-comment-raw-direct
+#   path.config: "/usr/share/logstash/pipeline/likee/direct-comment-raw.conf"
+#
+
+# ## post
+# - pipeline.id: likee-post-raw-direct
+#   path.config: "/usr/share/logstash/pipeline/likee/direct-post-raw.conf"
+#
+
+########## Metadata ##########
+
+# ## linkedin
+# - pipeline.id: linkedin-direct
+#   path.config: "/usr/share/logstash/pipeline/metadata/direct-linkedin.conf"
+#
+
+########## ifilo ##########
+
+# ## channel-raw
+# - pipeline.id: ifilo-channel-raw-direct
+#   path.config: "/usr/share/logstash/pipeline/ifilo/direct-channel-raw.conf"
+#
+
+# # ## channel
+# # - pipeline.id: ifilo-channel-direct
+# #   path.config: "/usr/share/logstash/pipeline/ifilo/direct-channel.conf"
+# #
+
+# ## video-raw
+# - pipeline.id: ifilo-video-raw-direct
+#   path.config: "/usr/share/logstash/pipeline/ifilo/direct-video-raw.conf"
+#
+
+# # ## video
+# # - pipeline.id: ifilo-video-direct
+# #   path.config: "/usr/share/logstash/pipeline/ifilo/direct-video.conf"
+# #
+
+########## linkedin ##########
+
+# # comment
+# - pipeline.id: linkedin-comment-direct
+#   path.config: "/usr/share/logstash/pipeline/linkedin/direct-comment.conf"
+#
+
+# # # post
+# # - pipeline.id: linkedin-post-direct
+# #   path.config: "/usr/share/logstash/pipeline/linkedin/direct-post.conf"
+# #
+
+# # profile
+# - pipeline.id: linkedin-profile-direct
+#   path.config: "/usr/share/logstash/pipeline/linkedin/direct-profile.conf"
+#
+
+########## jabeh ##########
+
+# ## channel
+# - pipeline.id: jabeh-channel-direct
+#   path.config: "/usr/share/logstash/pipeline/jabeh/direct-channel.conf"
+#
+
+# ## video
+# - pipeline.id: jabeh-video-direct
+#   path.config: "/usr/share/logstash/pipeline/jabeh/direct-video.conf"
+#
+
+########## alexa ##########
+
+# ## site-info
+# - pipeline.id: alexa-site-info-direct
+#   path.config: "/usr/share/logstash/pipeline/alexa/direct-site-info.conf"
+#
+
+
+########## Eitaa ##########
+
+# message
+- pipeline.id: eitaa-channels-direct
+  path.config: "/usr/share/logstash/pipeline/eitaa/eitaa_channels.conf"
+
+# channel
+- pipeline.id: eitaa-messages-direct
+  path.config: "/usr/share/logstash/pipeline/eitaa/eitaa_messages.conf"
+
+## users
+#- pipeline.id: eitaa-users-direct
+#  path.config: "/usr/share/logstash/pipeline/eitaa/eitaa_users.conf"
+
+########## ٰVirasty ##########
+
+# posts
+- pipeline.id: virasty-posts-direct
+  path.config: "/usr/share/logstash/pipeline/virasty/virasty_posts.conf"
+
+# users
+- pipeline.id: virasty-users-direct
+  path.config: "/usr/share/logstash/pipeline/virasty/virasty_users.conf"
+
+######### Rubika ##########
+
+# channel-posts
+- pipeline.id: rubika-channel-posts-direct
+  path.config: "/usr/share/logstash/pipeline/rubika/rubika_channel_posts.conf"
+
+# channels
+- pipeline.id: rubika_channels-direct
+  path.config: "/usr/share/logstash/pipeline/rubika/rubika_channels.conf"
+
+# group-posts
+- pipeline.id: rubika-group-posts-direct
+  path.config: "/usr/share/logstash/pipeline/rubika/rubika_group_posts.conf"
+
+# groups
+- pipeline.id: rubika-groups-direct
+  path.config: "/usr/share/logstash/pipeline/rubika/rubika_group.conf"
+
+# group-users
+- pipeline.id: rubika-group-user-direct
+  path.config: "/usr/share/logstash/pipeline/rubika/rubika_group_user.conf"
+
+
+
+######### Rubino ##########
+
+# posts
+- pipeline.id: rubino-posts-direct
+  path.config: "/usr/share/logstash/pipeline/rubino/rubino_posts.conf"
+
+# profiles
+- pipeline.id: rubino-profiles-direct
+  path.config: "/usr/share/logstash/pipeline/rubino/rubino_profiles.conf"
+
+# comment
+- pipeline.id: rubino-comment-direct
+  path.config: "/usr/share/logstash/pipeline/rubino/rubino_comment.conf"
+
+
+######### Bale ##########
+
+# channels posts
+- pipeline.id: bale-channels-posts
+  path.config: "/usr/share/logstash/pipeline/bale/direct-channels-posts.conf"
+
+# channels
+- pipeline.id: bale-channels
+  path.config: "/usr/share/logstash/pipeline/bale/direct-channels.conf"
+
+# groups
+- pipeline.id: bale-groups
+  path.config: "/usr/share/logstash/pipeline/bale/direct-groups.conf"
+
+# groups posts
+- pipeline.id: bale-groups-posts
+  path.config: "/usr/share/logstash/pipeline/bale/direct-groups-posts.conf"
+
+# users
+- pipeline.id: bale-users
+  path.config: "/usr/share/logstash/pipeline/bale/direct-users.conf"

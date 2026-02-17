@@ -1,0 +1,57 @@
+## Convert bool to int
+filter {
+	mutate {
+		convert => { "[is_private]" => "string" }
+	}
+
+	if [is_private] == "true" {
+		mutate {
+			replace => { "[is_private]" => 1 }
+		}
+	} else {
+		mutate {
+			replace => { "[is_private]" => 0 }
+		}
+	}
+
+	mutate {
+		convert => { "[is_private]" => "integer" }
+	}
+}
+
+## Convert date to iso date
+filter {
+	mutate {
+		gsub => [
+			"created_at", " ", "T",
+			"created_at", "\.\d{3}", "Z"
+		]
+	}
+}
+
+## CSV
+filter {
+	# Convert file to csv
+	csv {
+		separator => ","
+		autodetect_column_names => true
+		convert => {
+			"id" => "integer"
+			"age" => "integer"
+		}
+	}
+
+	# Remove unnecessary fields
+	mutate {
+		remove_field => ["@version", "message", "path", "host"]
+	}
+}
+
+filter {
+	# ToDo: Delete it after elasticsearch is not red
+	if "201905" == [@metadata][tbi_date] {
+		mutate {
+			replace => { "[@metadata][tbi_date]" => "2019050" }
+		}
+	}
+}
